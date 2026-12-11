@@ -3,6 +3,6 @@ pandas
 matplotlib
 seaborn
 openpyxl
-streamlit
+streamlit==1.68.0
 xlrd>=2.0.1
 pytest>=8.0
