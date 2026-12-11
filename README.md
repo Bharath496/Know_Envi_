@@ -18,6 +18,22 @@ The project is designed as a portfolio-grade education analytics system that can
 
 > **Demo-data safety:** Built-in and generated records are synthetic. Do not upload real student, parent, staff, attendance, health, or financial records to a public demo deployment. Use only an institution-controlled environment with approved access and retention controls for real records.
 
+> **Public free demo:** The supported zero-cost public hosting route for this Streamlit app is [Streamlit Community Cloud](https://share.streamlit.io/). It is a public demo, not a secure institutional data service. The Dockerfile is retained for self-hosted or separately entitled Docker hosting; do not assume a Hugging Face Docker Space runs free on a standard personal account.
+
+## Deploy the public demo for free
+
+[Open Streamlit Community Cloud](https://share.streamlit.io/)
+
+1. Sign in with GitHub and authorize Streamlit Community Cloud to access this public repository.
+2. Choose **New app**.
+3. Select repository `Bharath496/Know_Envi_`, branch `main`, and main file path `streamlit_app.py`.
+4. Select **Deploy**. Community Cloud builds the app and assigns a public `streamlit.app` address.
+
+The app uses the repository's `requirements.txt`; no database credential, API key, or payment method is required for this demo. Community Cloud is free, but its shared CPU/RAM limits and availability policies can change. First loads may be slow, and resource limits can throttle an app. See the [official deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud) and [resource-limit documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app).
+
+**Privacy:** This app is not designed or approved for real student records. Use only its built-in synthetic dataset or anonymized sample files. Do not upload names, register numbers, contact details, grades or attendance tied to identifiable students.
+
+
 ## Highlights
 
 - Built-in demo dataset so the app works immediately
@@ -91,9 +107,9 @@ streamlit run streamlit_app.py
 
 ## Free deployment
 
-The repository includes a Dockerfile configured for port `7860`, which makes it suitable for a free Hugging Face Space using the Docker SDK.
+The included Dockerfile runs Streamlit on port `7860` for compatible Docker hosts. For the supported zero-cost public demo, use Streamlit Community Cloud as described above. Hugging Face Docker Spaces and other compute-based Docker hosts may require a paid subscription or compute allocation.
 
-No paid database or paid LLM API is required.
+No paid database or paid LLM API is required; the built-in dataset is synthetic and all calculations run in the app.
 
 ## Repository structure
 

@@ -328,6 +328,10 @@ def main() -> None:
         uploaded = None
         if source == "Upload my data":
             uploaded = st.file_uploader("CSV, Excel or SQLite", type=["csv", "xlsx", "xls", "db", "sqlite", "sqlite3"])
+            st.warning(
+                "Public demo: upload only synthetic or fully anonymized files. "
+                "Never upload identifiable student, parent, staff, academic, attendance, health, or fee records."
+            )
         st.divider()
         st.caption("Risk alerts are decision support only. They are based on visible attendance and score thresholds.")
 
