@@ -3,6 +3,7 @@ from __future__ import annotations
 from io import BytesIO
 from pathlib import Path
 import sqlite3
+import tempfile
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -129,16 +130,23 @@ def load_upload(uploaded) -> pd.DataFrame:
     if suffix in {".xlsx", ".xls"}:
         return pd.read_excel(uploaded)
     if suffix in {".db", ".sqlite", ".sqlite3"}:
-        raw = uploaded.getvalue()
-        tmp = Path("/tmp/know_envi_upload.sqlite")
-        tmp.write_bytes(raw)
-        with sqlite3.connect(tmp) as conn:
-            tables = pd.read_sql_query(
-                "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name", conn
-            )
-            if tables.empty:
-                raise ValueError("No table found in the uploaded SQLite database.")
-            return pd.read_sql_query(f'SELECT * FROM "{tables.iloc[0, 0]}"', conn)
+        with tempfile.NamedTemporaryFile(prefix="know_envi_upload_", suffix=".sqlite", delete=False) as temp_file:
+            temp_file.write(uploaded.getvalue())
+            tmp_path = Path(temp_file.name)
+
+        try:
+            with sqlite3.connect(tmp_path) as conn:
+                conn.execute("PRAGMA query_only = ON")
+                tables = pd.read_sql_query(
+                    "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name", conn
+                )
+                if tables.empty:
+                    raise ValueError("No table found in the uploaded SQLite database.")
+                table_name = str(tables.iloc[0, 0])
+                quoted_table = '"' + table_name.replace('"', '""') + '"'
+                return pd.read_sql_query(f"SELECT * FROM {quoted_table}", conn)
+        finally:
+            tmp_path.unlink(missing_ok=True)
     raise ValueError("Supported formats: CSV, XLSX/XLS, SQLite.")
 
 

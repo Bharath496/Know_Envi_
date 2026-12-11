@@ -202,7 +202,7 @@ COLLEGE_DEPARTMENTS: list[tuple[str, str]] = [
 ]
 
 HOUSE_NAMES = ["Red", "Blue", "Green", "Yellow"]
-EMAIL_DOMAINS = ["mail.com", "gmail.com", "college.edu.in", "school.edu.in"]
+EMAIL_DOMAINS = ["example.invalid"]  # Reserved, non-deliverable domain for synthetic demo records
 
 
 @dataclass(frozen=True)

@@ -46,8 +46,10 @@ def load_table(path: Path) -> pd.DataFrame:
             )
             if tables.empty:
                 raise ValueError(f"No tables found in database: {path}")
-            table_name = tables.iloc[0, 0]
-            return pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
+            table_name = str(tables.iloc[0, 0])
+            quoted_table = '"' + table_name.replace('"', '""') + '"'
+            conn.execute("PRAGMA query_only = ON")
+            return pd.read_sql_query(f"SELECT * FROM {quoted_table}", conn)
 
     raise ValueError(f"Unsupported file type: {path.suffix}")
 

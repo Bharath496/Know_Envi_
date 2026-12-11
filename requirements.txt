@@ -4,3 +4,5 @@ matplotlib
 seaborn
 openpyxl
 streamlit
+xlrd>=2.0.1
+pytest>=8.0
