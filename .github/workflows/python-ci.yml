@@ -28,6 +28,9 @@ jobs:
       - name: Compile Python
         run: python -m py_compile streamlit_app.py src/student_dashboard_analysis.py scripts/generate_student_dataset.py
 
+      - name: Run unit tests
+        run: python -m pytest -q
+
       - name: Smoke-test demo analytics
         run: |
           python - <<'PY'
