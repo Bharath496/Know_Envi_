@@ -14,10 +14,14 @@ pinned: false
 
 The project is designed as a portfolio-grade education analytics system that can run without a paid API, cloud database, or proprietary AI service.
 
+> **Project relationship:** This repository preserves the original standalone Know Envi analytics prototype. The actively developed institutional platform is maintained separately in [EDU_ONE](https://github.com/Bharath496/EDU_ONE). The two repositories are intentionally kept separate; changes are not automatically synchronized.
+
+> **Demo-data safety:** Built-in and generated records are synthetic. Do not upload real student, parent, staff, attendance, health, or financial records to a public demo deployment. Use only an institution-controlled environment with approved access and retention controls for real records.
+
 ## Highlights
 
 - Built-in demo dataset so the app works immediately
-- Upload support for CSV, Excel, and SQLite
+- Upload support for CSV, Excel, and SQLite (including `.xls` through `xlrd`)
 - Automatic normalization of common student-data column names
 - Department and semester filters
 - Academic KPI cards
